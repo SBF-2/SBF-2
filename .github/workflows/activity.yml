@@ -1,0 +1,25 @@
+name: Refresh contribution calendar
+on:
+  schedule:
+    - cron: '23 16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render daily activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='query { user(login:"SBF-2"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}' | python3 .github/calendar.py
+      - name: Save updated calendar
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add activity.svg
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh daily activity calendar'
+          git push
