@@ -7,10 +7,9 @@ from datetime import date
 calendar = json.load(sys.stdin)['data']['user']['contributionsCollection']['contributionCalendar']
 weeks = calendar['weeks']
 colors = dict(zip(['NONE','FIRST_QUARTILE','SECOND_QUARTILE','THIRD_QUARTILE','FOURTH_QUARTILE'],
-                  ['#e4dece','#e5b392','#ce7950','#a34627','#612917']))
+                  ['#80889026','#9dc3ac','#64a37c','#388451','#24653b']))
 end = date.fromisoformat(weeks[-1]['contributionDays'][-1]['date'])
-svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 180" width="840" height="180" font-family="monospace" font-size="13" fill="#544836">',
-       '<rect width="840" height="180" fill="#f5efdf"/>',
+svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 180" width="840" height="180" font-family="monospace" font-size="13" fill="#717c87">',
        f'<text x="22" y="23">{calendar["totalContributions"]} CONTRIBUTIONS</text>',
        f'<text x="816" y="23" text-anchor="end">THROUGH {end}</text>']
 for i, week in enumerate(weeks):
