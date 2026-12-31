@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 180" width="840" height="180" font-family="monospace" font-size="13" fill="#717c87">
 <text x="22" y="23">11 CONTRIBUTIONS</text>
-<text x="816" y="23" text-anchor="end">THROUGH 2026-12-30</text>
+<text x="816" y="23" text-anchor="end">THROUGH 2026-12-31</text>
 <rect x="22" y="57" width="12" height="12" rx="2" fill="#80889026"><title>2025-12-28 · 0</title></rect>
 <rect x="22" y="72" width="12" height="12" rx="2" fill="#80889026"><title>2025-12-29 · 0</title></rect>
 <rect x="22" y="87" width="12" height="12" rx="2" fill="#80889026"><title>2025-12-30 · 0</title></rect>
@@ -381,4 +381,5 @@
 <rect x="802" y="72" width="12" height="12" rx="2" fill="#64a37c"><title>2026-12-28 · 2</title></rect>
 <rect x="802" y="87" width="12" height="12" rx="2" fill="#24653b"><title>2026-12-29 · 4</title></rect>
 <rect x="802" y="102" width="12" height="12" rx="2" fill="#80889026"><title>2026-12-30 · 0</title></rect>
+<rect x="802" y="117" width="12" height="12" rx="2" fill="#80889026"><title>2026-12-31 · 0</title></rect>
 </svg>
