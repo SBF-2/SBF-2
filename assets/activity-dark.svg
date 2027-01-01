@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="424" viewBox="0 0 900 424" role="img" aria-label="04 活跃度概览">
-<style>.sec-num{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11.5px;font-weight:700;letter-spacing:0.5px}.sec-title{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:13.5px;font-weight:700}.sec-en{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10.5px;letter-spacing:0.8px}.sec-right{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:11px}.title{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:15.5px;font-weight:700}.sub{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:11px}.pill{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:10px;font-weight:600}.kpi{font-family:Georgia,'Times New Roman',serif;font-weight:700}.kpi-unit{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:10.5px}.slice-pct{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:10px;font-weight:700}.row-label{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:11.5px;font-weight:500}.row-val{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11.5px;font-weight:600}.row-pct{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10.5px}.strip-lbl{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace,'PingFang SC',sans-serif;font-size:9px}.strip-lbl-on{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace,'PingFang SC',sans-serif;font-size:9px;font-weight:700}.foot-left{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:11px}.foot-right{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:10.5px}.footnote{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:10px}</style>
-<title>04 活跃度概览 · 近一年 17 次贡献 · 更新于 2027-01-01</title>
+<style>.sec-num{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11.5px;font-weight:700;letter-spacing:0.5px}.sec-title{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:13.5px;font-weight:700}.sec-en{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10.5px;letter-spacing:0.8px}.sec-right{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:11px}.title{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:15.5px;font-weight:700}.sub{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:11px}.pill{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:10px;font-weight:600}.kpi{font-family:Georgia,'Times New Roman',serif;font-weight:700}.kpi-unit{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:10.5px}.slice-pct{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:10px;font-weight:700}.row-label{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:11.5px;font-weight:500}.row-val{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11.5px;font-weight:600}.row-pct{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10.5px}.strip-lbl{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace,'PingFang SC',sans-serif;font-size:9px}.strip-lbl-on{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace,'PingFang SC',sans-serif;font-size:9px;font-weight:700}.foot-left{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:11px}.foot-right{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:10.5px}.footnote{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:10px}</style>
+<title>04 活跃度概览 · 近一年 22 次贡献 · 更新于 2027-01-01</title>
 <circle cx="8" cy="16.5" r="3.5" fill="#748ac7"/>
 <text x="19" y="20" class="sec-num" fill="#748ac7">04</text>
 <text x="41" y="20" class="sec-title" fill="#e6edf3">活跃度概览</text>
 <text x="121" y="20" class="sec-en" fill="#8b949e">· ACTIVITY</text>
-<text x="896" y="20" text-anchor="end" class="sec-right" fill="#8b949e">近一年共 17 次贡献 · 更新于 2027-01-01</text>
+<text x="896" y="20" text-anchor="end" class="sec-right" fill="#8b949e">近一年共 22 次贡献 · 更新于 2027-01-01</text>
 <g aria-label="每月活跃度">
 <rect x="1" y="34" width="290" height="368" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1"/>
 <text x="21" y="63" class="title" fill="#e6edf3">每月活跃度</text>
@@ -15,35 +15,34 @@
 <line x1="21" y1="93" x2="271" y2="93" stroke="#262c35" stroke-width="1"/>
 <circle cx="146.0" cy="174.0" r="75" fill="none" stroke="#333a44" stroke-width="1" stroke-dasharray="2 3"/>
 <circle cx="146.0" cy="174.0" r="55.0" fill="none" stroke="#242a33" stroke-width="30"/>
-<path d="M146.00 104.00 A70 70 0 0 1 160.55 242.47 L154.32 213.13 A40 40 0 0 0 146.00 134.00 Z" fill="#e07353"><title>2026-12 · 7 次贡献 · 46.7%</title></path>
-<path d="M160.55 242.47 A70 70 0 0 1 93.98 127.16 L116.27 147.23 A40 40 0 0 0 154.32 213.13 Z" fill="#469db0"><title>2027-01 · 6 次贡献 · 40.0%</title></path>
-<path d="M93.98 127.16 A70 70 0 0 1 146.00 104.00 L146.00 134.00 A40 40 0 0 0 116.27 147.23 Z" fill="#cf943a"><title>2026-11 · 2 次贡献 · 13.3%</title></path>
+<path d="M146.00 104.00 A70 70 0 1 1 124.37 240.57 L133.64 212.04 A40 40 0 1 0 146.00 134.00 Z" fill="#e07353"><title>2027-01 · 11 次贡献 · 55.0%</title></path>
+<path d="M124.37 240.57 A70 70 0 0 1 104.86 117.37 L122.49 141.64 A40 40 0 0 0 133.64 212.04 Z" fill="#469db0"><title>2026-12 · 7 次贡献 · 35.0%</title></path>
+<path d="M104.86 117.37 A70 70 0 0 1 146.00 104.00 L146.00 134.00 A40 40 0 0 0 122.49 141.64 Z" fill="#cf943a"><title>2026-11 · 2 次贡献 · 10.0%</title></path>
 <line x1="146.00" y1="135.00" x2="146.00" y2="103.00" stroke="#161b22" stroke-width="2.2"/>
-<line x1="154.11" y1="212.15" x2="160.76" y2="243.45" stroke="#161b22" stroke-width="2.2"/>
-<line x1="117.02" y1="147.90" x2="93.24" y2="126.49" stroke="#161b22" stroke-width="2.2"/>
-<text x="200.7" y="171.8" text-anchor="middle" class="slice-pct" fill="#ffffff">47%</text>
-<text x="98.4" y="205.0" text-anchor="middle" class="slice-pct" fill="#ffffff">40%</text>
-<text x="123.6" y="127.3" text-anchor="middle" class="slice-pct" fill="#ffffff">13%</text>
-<text x="146.0" y="179.0" text-anchor="middle" class="kpi" font-size="26" fill="#e6edf3">15</text>
+<line x1="133.95" y1="211.09" x2="124.06" y2="241.53" stroke="#161b22" stroke-width="2.2"/>
+<line x1="123.08" y1="142.45" x2="104.27" y2="116.56" stroke="#161b22" stroke-width="2.2"/>
+<text x="200.3" y="186.1" text-anchor="middle" class="slice-pct" fill="#ffffff">55%</text>
+<text x="91.7" y="186.1" text-anchor="middle" class="slice-pct" fill="#ffffff">35%</text>
+<text x="146.0" y="179.0" text-anchor="middle" class="kpi" font-size="26" fill="#e6edf3">20</text>
 <text x="146.0" y="195.0" text-anchor="middle" class="kpi-unit" fill="#8b949e">次贡献</text>
 <rect x="21" y="256.8" width="8" height="8" rx="2.4" fill="#e07353"/>
-<text x="35" y="265.0" class="row-label" fill="#e6edf3">2026-12</text>
+<text x="35" y="265.0" class="row-label" fill="#e6edf3">2027-01</text>
 <rect x="149" y="258.7" width="50" height="4.5" rx="2.25" fill="#242a33"/>
-<rect x="149" y="258.7" width="23.3" height="4.5" rx="2.25" fill="#e07353"/>
-<text x="233" y="265.0" text-anchor="end" class="row-val" fill="#e6edf3">7</text>
-<text x="271" y="265.0" text-anchor="end" class="row-pct" fill="#8b949e">47%</text>
+<rect x="149" y="258.7" width="27.5" height="4.5" rx="2.25" fill="#e07353"/>
+<text x="233" y="265.0" text-anchor="end" class="row-val" fill="#e6edf3">11</text>
+<text x="271" y="265.0" text-anchor="end" class="row-pct" fill="#8b949e">55%</text>
 <rect x="21" y="276.3" width="8" height="8" rx="2.4" fill="#469db0"/>
-<text x="35" y="284.5" class="row-label" fill="#e6edf3">2027-01</text>
+<text x="35" y="284.5" class="row-label" fill="#e6edf3">2026-12</text>
 <rect x="149" y="278.2" width="50" height="4.5" rx="2.25" fill="#242a33"/>
-<rect x="149" y="278.2" width="20.0" height="4.5" rx="2.25" fill="#469db0"/>
-<text x="233" y="284.5" text-anchor="end" class="row-val" fill="#e6edf3">6</text>
-<text x="271" y="284.5" text-anchor="end" class="row-pct" fill="#8b949e">40%</text>
+<rect x="149" y="278.2" width="17.5" height="4.5" rx="2.25" fill="#469db0"/>
+<text x="233" y="284.5" text-anchor="end" class="row-val" fill="#e6edf3">7</text>
+<text x="271" y="284.5" text-anchor="end" class="row-pct" fill="#8b949e">35%</text>
 <rect x="21" y="295.8" width="8" height="8" rx="2.4" fill="#cf943a"/>
 <text x="35" y="304.0" class="row-label" fill="#e6edf3">2026-11</text>
 <rect x="149" y="297.7" width="50" height="4.5" rx="2.25" fill="#242a33"/>
-<rect x="149" y="297.7" width="6.7" height="4.5" rx="2.25" fill="#cf943a"/>
+<rect x="149" y="297.7" width="5.0" height="4.5" rx="2.25" fill="#cf943a"/>
 <text x="233" y="304.0" text-anchor="end" class="row-val" fill="#e6edf3">2</text>
-<text x="271" y="304.0" text-anchor="end" class="row-pct" fill="#8b949e">13%</text>
+<text x="271" y="304.0" text-anchor="end" class="row-pct" fill="#8b949e">10%</text>
 <line x1="21" y1="356" x2="271" y2="356" stroke="#262c35" stroke-width="1"/>
 <rect x="21.00" y="367" width="16.25" height="7" rx="3.5" fill="#242a33"><title>2026-02 · 0 次贡献</title></rect>
 <text x="29.12" y="387" text-anchor="middle" class="strip-lbl" fill="#6e7681">02</text>
@@ -65,9 +64,9 @@
 <text x="199.12" y="387" text-anchor="middle" class="strip-lbl" fill="#6e7681">10</text>
 <rect x="212.25" y="367" width="16.25" height="7" rx="3.5" fill="#cf943a"><title>2026-11 · 2 次贡献</title></rect>
 <text x="220.38" y="387" text-anchor="middle" class="strip-lbl-on" fill="#e6edf3">11</text>
-<rect x="233.50" y="367" width="16.25" height="7" rx="3.5" fill="#e07353"><title>2026-12 · 7 次贡献</title></rect>
+<rect x="233.50" y="367" width="16.25" height="7" rx="3.5" fill="#469db0"><title>2026-12 · 7 次贡献</title></rect>
 <text x="241.62" y="387" text-anchor="middle" class="strip-lbl-on" fill="#e6edf3">12</text>
-<rect x="254.75" y="367" width="16.25" height="7" rx="3.5" fill="#469db0"><title>2027-01 · 6 次贡献</title></rect>
+<rect x="254.75" y="367" width="16.25" height="7" rx="3.5" fill="#e07353"><title>2027-01 · 11 次贡献</title></rect>
 <text x="262.88" y="387" text-anchor="middle" class="strip-lbl-on" fill="#e6edf3">01</text>
 </g>
 <g aria-label="每周活跃度">
@@ -79,35 +78,34 @@
 <line x1="325" y1="93" x2="575" y2="93" stroke="#262c35" stroke-width="1"/>
 <circle cx="450.0" cy="174.0" r="75" fill="none" stroke="#333a44" stroke-width="1" stroke-dasharray="2 3"/>
 <circle cx="450.0" cy="174.0" r="55.0" fill="none" stroke="#242a33" stroke-width="30"/>
-<path d="M450.00 104.00 A70 70 0 0 1 450.00 244.00 L450.00 214.00 A40 40 0 0 0 450.00 134.00 Z" fill="#e07353"><title>01-01 周五 · 6 次贡献 · 50.0%</title></path>
-<path d="M450.00 244.00 A70 70 0 0 1 389.38 139.00 L415.36 154.00 A40 40 0 0 0 450.00 214.00 Z" fill="#469db0"><title>12-29 周二 · 4 次贡献 · 33.3%</title></path>
-<path d="M389.38 139.00 A70 70 0 0 1 450.00 104.00 L450.00 134.00 A40 40 0 0 0 415.36 154.00 Z" fill="#cf943a"><title>12-28 周一 · 2 次贡献 · 16.7%</title></path>
+<path d="M450.00 104.00 A70 70 0 1 1 394.14 216.18 L418.08 198.11 A40 40 0 1 0 450.00 134.00 Z" fill="#e07353"><title>01-01 周五 · 11 次贡献 · 64.7%</title></path>
+<path d="M394.14 216.18 A70 70 0 0 1 402.84 122.27 L423.05 144.44 A40 40 0 0 0 418.08 198.11 Z" fill="#469db0"><title>12-29 周二 · 4 次贡献 · 23.5%</title></path>
+<path d="M402.84 122.27 A70 70 0 0 1 450.00 104.00 L450.00 134.00 A40 40 0 0 0 423.05 144.44 Z" fill="#cf943a"><title>12-28 周一 · 2 次贡献 · 11.8%</title></path>
 <line x1="450.00" y1="135.00" x2="450.00" y2="103.00" stroke="#161b22" stroke-width="2.2"/>
-<line x1="450.00" y1="213.00" x2="450.00" y2="245.00" stroke="#161b22" stroke-width="2.2"/>
-<line x1="416.23" y1="154.50" x2="388.51" y2="138.50" stroke="#161b22" stroke-width="2.2"/>
-<text x="505.0" y="177.5" text-anchor="middle" class="slice-pct" fill="#ffffff">50%</text>
-<text x="402.4" y="205.0" text-anchor="middle" class="slice-pct" fill="#ffffff">33%</text>
-<text x="422.5" y="129.9" text-anchor="middle" class="slice-pct" fill="#ffffff">17%</text>
-<text x="450.0" y="179.0" text-anchor="middle" class="kpi" font-size="26" fill="#e6edf3">12</text>
+<line x1="418.88" y1="197.50" x2="393.34" y2="216.79" stroke="#161b22" stroke-width="2.2"/>
+<line x1="423.73" y1="145.18" x2="402.17" y2="121.53" stroke="#161b22" stroke-width="2.2"/>
+<text x="499.2" y="202.0" text-anchor="middle" class="slice-pct" fill="#ffffff">65%</text>
+<text x="395.2" y="172.4" text-anchor="middle" class="slice-pct" fill="#ffffff">24%</text>
+<text x="450.0" y="179.0" text-anchor="middle" class="kpi" font-size="26" fill="#e6edf3">17</text>
 <text x="450.0" y="195.0" text-anchor="middle" class="kpi-unit" fill="#8b949e">次贡献</text>
 <rect x="325" y="256.8" width="8" height="8" rx="2.4" fill="#e07353"/>
 <text x="339" y="265.0" class="row-label" fill="#e6edf3">01-01 周五</text>
 <rect x="453" y="258.7" width="50" height="4.5" rx="2.25" fill="#242a33"/>
-<rect x="453" y="258.7" width="25.0" height="4.5" rx="2.25" fill="#e07353"/>
-<text x="537" y="265.0" text-anchor="end" class="row-val" fill="#e6edf3">6</text>
-<text x="575" y="265.0" text-anchor="end" class="row-pct" fill="#8b949e">50%</text>
+<rect x="453" y="258.7" width="32.4" height="4.5" rx="2.25" fill="#e07353"/>
+<text x="537" y="265.0" text-anchor="end" class="row-val" fill="#e6edf3">11</text>
+<text x="575" y="265.0" text-anchor="end" class="row-pct" fill="#8b949e">65%</text>
 <rect x="325" y="276.3" width="8" height="8" rx="2.4" fill="#469db0"/>
 <text x="339" y="284.5" class="row-label" fill="#e6edf3">12-29 周二</text>
 <rect x="453" y="278.2" width="50" height="4.5" rx="2.25" fill="#242a33"/>
-<rect x="453" y="278.2" width="16.7" height="4.5" rx="2.25" fill="#469db0"/>
+<rect x="453" y="278.2" width="11.8" height="4.5" rx="2.25" fill="#469db0"/>
 <text x="537" y="284.5" text-anchor="end" class="row-val" fill="#e6edf3">4</text>
-<text x="575" y="284.5" text-anchor="end" class="row-pct" fill="#8b949e">33%</text>
+<text x="575" y="284.5" text-anchor="end" class="row-pct" fill="#8b949e">24%</text>
 <rect x="325" y="295.8" width="8" height="8" rx="2.4" fill="#cf943a"/>
 <text x="339" y="304.0" class="row-label" fill="#e6edf3">12-28 周一</text>
 <rect x="453" y="297.7" width="50" height="4.5" rx="2.25" fill="#242a33"/>
-<rect x="453" y="297.7" width="8.3" height="4.5" rx="2.25" fill="#cf943a"/>
+<rect x="453" y="297.7" width="5.9" height="4.5" rx="2.25" fill="#cf943a"/>
 <text x="537" y="304.0" text-anchor="end" class="row-val" fill="#e6edf3">2</text>
-<text x="575" y="304.0" text-anchor="end" class="row-pct" fill="#8b949e">17%</text>
+<text x="575" y="304.0" text-anchor="end" class="row-pct" fill="#8b949e">12%</text>
 <line x1="325" y1="356" x2="575" y2="356" stroke="#262c35" stroke-width="1"/>
 <rect x="325.00" y="367" width="29.71" height="7" rx="3.5" fill="#242a33"><title>2026-12-26 · 0 次贡献</title></rect>
 <text x="339.86" y="387" text-anchor="middle" class="strip-lbl" fill="#6e7681">周六</text>
@@ -121,7 +119,7 @@
 <text x="486.71" y="387" text-anchor="middle" class="strip-lbl" fill="#6e7681">周三</text>
 <rect x="508.57" y="367" width="29.71" height="7" rx="3.5" fill="#242a33"><title>2026-12-31 · 0 次贡献</title></rect>
 <text x="523.43" y="387" text-anchor="middle" class="strip-lbl" fill="#6e7681">周四</text>
-<rect x="545.29" y="367" width="29.71" height="7" rx="3.5" fill="#e07353"><title>2027-01-01 · 6 次贡献</title></rect>
+<rect x="545.29" y="367" width="29.71" height="7" rx="3.5" fill="#e07353"><title>2027-01-01 · 11 次贡献</title></rect>
 <text x="560.14" y="387" text-anchor="middle" class="strip-lbl-on" fill="#e6edf3">周五</text>
 </g>
 <g aria-label="主要活跃项目">
@@ -133,26 +131,26 @@
 <line x1="629" y1="93" x2="879" y2="93" stroke="#262c35" stroke-width="1"/>
 <circle cx="754.0" cy="174.0" r="75" fill="none" stroke="#333a44" stroke-width="1" stroke-dasharray="2 3"/>
 <circle cx="754.0" cy="174.0" r="55.0" fill="none" stroke="#242a33" stroke-width="30"/>
-<path d="M754.00 104.00 A70 70 0 1 1 719.00 234.62 L734.00 208.64 A40 40 0 1 0 754.00 134.00 Z" fill="#e07353"><title>SBF-2.github.io · 7 次提交 · 58.3%</title></path>
-<path d="M719.00 234.62 A70 70 0 0 1 754.00 104.00 L754.00 134.00 A40 40 0 0 0 734.00 208.64 Z" fill="#469db0"><title>SBF-2 · 5 次提交 · 41.7%</title></path>
+<path d="M754.00 104.00 A70 70 0 1 1 717.15 233.52 L732.94 208.01 A40 40 0 1 0 754.00 134.00 Z" fill="#e07353"><title>SBF-2 · 10 次提交 · 58.8%</title></path>
+<path d="M717.15 233.52 A70 70 0 0 1 754.00 104.00 L754.00 134.00 A40 40 0 0 0 732.94 208.01 Z" fill="#469db0"><title>SBF-2.github.io · 7 次提交 · 41.2%</title></path>
 <line x1="754.00" y1="135.00" x2="754.00" y2="103.00" stroke="#161b22" stroke-width="2.2"/>
-<line x1="734.50" y1="207.77" x2="718.50" y2="235.49" stroke="#161b22" stroke-width="2.2"/>
-<text x="807.1" y="191.7" text-anchor="middle" class="slice-pct" fill="#ffffff">58%</text>
-<text x="700.9" y="163.3" text-anchor="middle" class="slice-pct" fill="#ffffff">42%</text>
-<text x="754.0" y="179.0" text-anchor="middle" class="kpi" font-size="26" fill="#e6edf3">12</text>
+<line x1="733.47" y1="207.16" x2="716.62" y2="234.37" stroke="#161b22" stroke-width="2.2"/>
+<text x="806.9" y="192.6" text-anchor="middle" class="slice-pct" fill="#ffffff">59%</text>
+<text x="701.1" y="162.4" text-anchor="middle" class="slice-pct" fill="#ffffff">41%</text>
+<text x="754.0" y="179.0" text-anchor="middle" class="kpi" font-size="26" fill="#e6edf3">17</text>
 <text x="754.0" y="195.0" text-anchor="middle" class="kpi-unit" fill="#8b949e">次提交</text>
 <rect x="629" y="256.8" width="8" height="8" rx="2.4" fill="#e07353"/>
-<text x="643" y="265.0" class="row-label" fill="#e6edf3">SBF-2.github.io</text>
+<text x="643" y="265.0" class="row-label" fill="#e6edf3">SBF-2</text>
 <rect x="757" y="258.7" width="50" height="4.5" rx="2.25" fill="#242a33"/>
-<rect x="757" y="258.7" width="29.2" height="4.5" rx="2.25" fill="#e07353"/>
-<text x="841" y="265.0" text-anchor="end" class="row-val" fill="#e6edf3">7</text>
-<text x="879" y="265.0" text-anchor="end" class="row-pct" fill="#8b949e">58%</text>
+<rect x="757" y="258.7" width="29.4" height="4.5" rx="2.25" fill="#e07353"/>
+<text x="841" y="265.0" text-anchor="end" class="row-val" fill="#e6edf3">10</text>
+<text x="879" y="265.0" text-anchor="end" class="row-pct" fill="#8b949e">59%</text>
 <rect x="629" y="276.3" width="8" height="8" rx="2.4" fill="#469db0"/>
-<text x="643" y="284.5" class="row-label" fill="#e6edf3">SBF-2</text>
+<text x="643" y="284.5" class="row-label" fill="#e6edf3">SBF-2.github.io</text>
 <rect x="757" y="278.2" width="50" height="4.5" rx="2.25" fill="#242a33"/>
-<rect x="757" y="278.2" width="20.8" height="4.5" rx="2.25" fill="#469db0"/>
-<text x="841" y="284.5" text-anchor="end" class="row-val" fill="#e6edf3">5</text>
-<text x="879" y="284.5" text-anchor="end" class="row-pct" fill="#8b949e">42%</text>
+<rect x="757" y="278.2" width="20.6" height="4.5" rx="2.25" fill="#469db0"/>
+<text x="841" y="284.5" text-anchor="end" class="row-val" fill="#e6edf3">7</text>
+<text x="879" y="284.5" text-anchor="end" class="row-pct" fill="#8b949e">41%</text>
 <line x1="629" y1="356" x2="879" y2="356" stroke="#262c35" stroke-width="1"/>
 <circle cx="633" cy="378.5" r="3" fill="#e07353" opacity="0.85"/>
 <text x="642" y="382" class="foot-left" fill="#8b949e">覆盖 2 个公开仓库</text>
