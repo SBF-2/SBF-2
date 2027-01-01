@@ -1,99 +1,8 @@
-"""Generate cohesive dual-theme editorial SVG assets for the SBF-2 GitHub profile."""
+"""Generate cohesive dual-theme editorial SVG assets from profile.json."""
+import json
 from html import escape
 from pathlib import Path
 from theme import MONO, SANS, SERIF, THEMES, section_header_elements
-
-PROJECTS = [
-    {
-        "slug": "prmv2",
-        "side": "left",
-        "row": 0,
-        "name": "PRMv2",
-        "repo": "SBF-2/PRMv2",
-        "tag": "Python",
-        "accent": "terracotta",
-        "desc": "PRM 第二版研究代码，使用 Python 实现。",
-    },
-    {
-        "slug": "self-exp",
-        "side": "right",
-        "row": 0,
-        "name": "Self_Exp",
-        "repo": "SBF-2/Self_Exp",
-        "tag": "Python",
-        "accent": "teal",
-        "desc": "个人研究与算法探索项目，使用 Python。",
-    },
-    {
-        "slug": "code-gen",
-        "side": "left",
-        "row": 1,
-        "name": "code-generation",
-        "repo": "SBF-2/code-generation",
-        "tag": "GPT API",
-        "accent": "ochre",
-        "desc": "使用 GPT API 生成代码的学习实践，附可执行程序。",
-    },
-    {
-        "slug": "blog",
-        "side": "right",
-        "row": 1,
-        "name": "个人博客",
-        "repo": "SBF-2/SBF-2.github.io",
-        "tag": "Jekyll",
-        "accent": "indigo",
-        "desc": "基于 Jekyll 的研究博客，记录技术、金融学习与生活。",
-    },
-]
-
-BOOKMARKS = [
-    {
-        "slug": "minari",
-        "side": "left",
-        "row": 0,
-        "name": "Minari",
-        "owner": "Farama-Foundation",
-        "tag": "Offline RL",
-        "accent": "sage",
-        "desc": "离线强化学习标准数据集库",
-    },
-    {
-        "slug": "d4rl",
-        "side": "right",
-        "row": 0,
-        "name": "D4RL",
-        "owner": "Farama-Foundation",
-        "tag": "Benchmark",
-        "accent": "teal",
-        "desc": "离线强化学习评测基准套件",
-    },
-    {
-        "slug": "ai-scientist",
-        "side": "left",
-        "row": 1,
-        "name": "AI Scientist v2",
-        "owner": "SakanaAI",
-        "tag": "AutoResearch",
-        "accent": "indigo",
-        "desc": "自动化科学研究探索框架",
-    },
-    {
-        "slug": "quant-wiki",
-        "side": "right",
-        "row": 1,
-        "name": "Quant Wiki",
-        "owner": "LLMQuant",
-        "tag": "Quant",
-        "accent": "ochre",
-        "desc": "量化金融与研究资料整理",
-    },
-]
-
-FOOTER_LINKS = [
-    {"slug": "repos", "label": "全部仓库", "sub": "Repositories", "accent": "terracotta"},
-    {"slug": "stars", "label": "星标收藏", "sub": "Stars", "accent": "teal"},
-    {"slug": "about", "label": "关于我", "sub": "About", "accent": "ochre"},
-]
 
 BASE_CSS = (
     f".kicker{{font-family:{MONO};font-size:10.5px;font-weight:700;letter-spacing:1.1px}}"
@@ -106,8 +15,8 @@ BASE_CSS = (
     f".hero-title{{font-family:{SANS};font-size:27px;font-weight:700;letter-spacing:-0.4px}}"
     f".body-strong{{font-family:{SANS};font-size:13.5px;font-weight:700}}"
     f".body{{font-family:{SANS};font-size:13px}}"
-    f".email-mono{{font-family:{MONO};font-size:12.5px;font-weight:600}}"
     f".body-sm{{font-family:{SANS};font-size:12.5px}}"
+    f".email-mono{{font-family:{MONO};font-size:12.5px;font-weight:600}}"
     f".edu-main{{font-family:{SANS};font-size:12.5px;font-weight:600}}"
     f".edu-en{{font-family:{SERIF};font-size:12px;font-style:italic}}"
     f".pill{{font-family:{SANS};font-size:10.5px;font-weight:600}}"
@@ -121,6 +30,18 @@ BASE_CSS = (
 )
 
 
+def approx_pill_width(label, mono=False):
+    width = 0.0
+    for ch in label:
+        if ord(ch) > 127:
+            width += 11.2
+        elif mono:
+            width += 6.3
+        else:
+            width += 6.6
+    return max(38, round(width + 20))
+
+
 def wrap_svg(width, height, label, body_lines):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
@@ -131,117 +52,154 @@ def wrap_svg(width, height, label, body_lines):
     )
 
 
-def render_hero(theme):
-    w, h = 900, 258
-    tc, tc_wash = theme["accents"]["terracotta"]
-    tl, tl_wash = theme["accents"]["teal"]
-    idg, idg_wash = theme["accents"]["indigo"]
-    oc, oc_wash = theme["accents"]["ochre"]
+def render_hero(hero, theme):
+    w = 900
+    bio_lines = hero["bio"]
+    bio_start_y = 136
+    bio_pitch = 23
+    contact_y = bio_start_y + len(bio_lines) * bio_pitch
+    divider_y = contact_y + 23
+    footer_y = divider_y + 27
+    h = footer_y + 26
 
-    pills = [
-        ("Multi-Agent", tc, tc_wash, 86, "pill-mono"),
-        ("RL", tl, tl_wash, 38, "pill-mono"),
-        ("World Model", idg, idg_wash, 88, "pill-mono"),
-        ("金融量化", oc, oc_wash, 66, "pill"),
-    ]
+    tc, _ = theme["accents"]["terracotta"]
+    tl, _ = theme["accents"]["teal"]
+    oc, _ = theme["accents"]["ochre"]
+
     pill_svg = []
     px = w - 24
-    for text, fg, bg, pw, cls in reversed(pills):
+    for tag in reversed(hero["tags"]):
+        fg, bg = theme["accents"][tag["accent"]]
+        mono = tag.get("mono", False)
+        pw = approx_pill_width(tag["label"], mono=mono)
+        cls = "pill-mono" if mono else "pill"
         px -= pw
         pill_svg.append(f'<rect x="{px}" y="20" width="{pw}" height="22" rx="11" fill="{bg}"/>')
         pill_svg.append(
-            f'<text x="{px + pw / 2:.1f}" y="34.5" text-anchor="middle" class="{cls}" fill="{fg}">{escape(text)}</text>'
+            f'<text x="{px + pw / 2:.1f}" y="34.5" text-anchor="middle" class="{cls}" fill="{fg}">{escape(tag["label"])}</text>'
         )
         px -= 7
 
+    bio_svg = [
+        f'<text x="24" y="{bio_start_y + idx * bio_pitch}" class="body" fill="{theme["body"]}">{escape(line)}</text>'
+        for idx, line in enumerate(bio_lines)
+    ]
+
+    cy_motif = round(h * 0.56)
     lines = [
         "<defs>",
         f'<clipPath id="hero-clip"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14"/></clipPath>',
         "</defs>",
         f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{theme["card_bg"]}" stroke="{theme["card_border"]}" stroke-width="1"/>',
         '<g clip-path="url(#hero-clip)" fill="none" stroke-linecap="round">',
-        f'<circle cx="842" cy="144" r="118" stroke="{tc}" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.20"/>',
-        f'<path d="M 842 54 A 90 90 0 0 1 932 144" stroke="{tc}" stroke-width="10" opacity="0.16"/>',
-        f'<path d="M 752 144 A 90 90 0 0 1 842 54" stroke="{tl}" stroke-width="10" opacity="0.14"/>',
-        f'<path d="M 842 234 A 90 90 0 0 1 752 144" stroke="{oc}" stroke-width="10" opacity="0.14"/>',
-        f'<circle cx="842" cy="144" r="56" stroke="{theme["ring_guide"]}" stroke-width="1" opacity="0.26"/>',
+        f'<circle cx="842" cy="{cy_motif}" r="118" stroke="{tc}" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.20"/>',
+        f'<path d="M 842 {cy_motif - 90} A 90 90 0 0 1 932 {cy_motif}" stroke="{tc}" stroke-width="10" opacity="0.16"/>',
+        f'<path d="M 752 {cy_motif} A 90 90 0 0 1 842 {cy_motif - 90}" stroke="{tl}" stroke-width="10" opacity="0.14"/>',
+        f'<path d="M 842 {cy_motif + 90} A 90 90 0 0 1 752 {cy_motif}" stroke="{oc}" stroke-width="10" opacity="0.14"/>',
+        f'<circle cx="842" cy="{cy_motif}" r="56" stroke="{theme["ring_guide"]}" stroke-width="1" opacity="0.26"/>',
         "</g>",
         f'<rect x="24" y="1" width="54" height="3" rx="1.5" fill="{tc}"/>',
         f'<circle cx="28" cy="31" r="3.5" fill="{tc}"/>',
-        f'<text x="39" y="34.5" class="kicker" fill="{theme["ink"]}">SF / SBF-2</text>',
-        f'<text x="122" y="34.5" class="kicker-sub" fill="{theme["muted"]}">· PERSONAL HOMEPAGE</text>',
+        f'<text x="39" y="34.5" class="kicker" fill="{theme["ink"]}">{escape(hero["kicker"])}</text>',
+        f'<text x="122" y="34.5" class="kicker-sub" fill="{theme["muted"]}">· {escape(hero["kicker_sub"])}</text>',
         *pill_svg,
-        f'<text x="24" y="79" class="hero-title" fill="{theme["ink"]}">SF 的主页</text>',
-        f'<text x="24" y="111" class="body-strong" fill="{theme["ink"]}">欢迎来到我的主页 👏</text>',
-        f'<text x="24" y="136" class="body" fill="{theme["body"]}">我的研究方向主要是多智能体长时序博弈以及博弈环境/对手表征建模 🎰</text>',
-        f'<text x="24" y="159" class="body" fill="{theme["body"]}">我坚信，每一个问题都是回到数学上去寻找根源和解答方法 🧮</text>',
-        f'<text x="24" y="182" class="body" fill="{theme["body"]}">对我的项目或者研究感兴趣或者有疑问的可以联系 📮：<tspan class="email-mono" fill="{tc}">song_fei_1@163.com</tspan></text>',
-        f'<line x1="24" y1="205" x2="{w - 24}" y2="205" stroke="{theme["divider"]}" stroke-width="1"/>',
-        f'<rect x="24" y="218" width="60" height="21" rx="10.5" fill="{theme["pill_bg"]}"/>',
-        f'<text x="54" y="232" text-anchor="middle" class="pill" fill="{theme["pill_fg"]}">求学经历</text>',
-        f'<text x="96" y="232.5" class="edu-main" fill="{theme["ink"]}">上海交通大学</text>',
-        f'<text x="181" y="232.5" class="edu-en" fill="{theme["muted"]}">·  Shanghai Jiao Tong University</text>',
-        f'<text x="{w - 24}" y="232" text-anchor="end" class="repo-mono" fill="{theme["subtle"]}">github.com/SBF-2</text>',
+        f'<text x="24" y="79" class="hero-title" fill="{theme["ink"]}">{escape(hero["title"])}</text>',
+        f'<text x="24" y="111" class="body-strong" fill="{theme["ink"]}">{escape(hero["greeting"])}</text>',
+        *bio_svg,
+        f'<text x="24" y="{contact_y}" class="body" fill="{theme["body"]}">{escape(hero["contact_prefix"])}'
+        f'<tspan class="email-mono" fill="{tc}">{escape(hero["email"])}</tspan>'
+        f'<tspan class="meta" fill="{tc}"> ↗</tspan></text>',
+        f'<line x1="24" y1="{divider_y}" x2="{w - 24}" y2="{divider_y}" stroke="{theme["divider"]}" stroke-width="1"/>',
+        f'<rect x="24" y="{footer_y - 14}" width="60" height="21" rx="10.5" fill="{theme["pill_bg"]}"/>',
+        f'<text x="54" y="{footer_y}" text-anchor="middle" class="pill" fill="{theme["pill_fg"]}">求学经历</text>',
+        f'<text x="96" y="{footer_y + 0.5}" class="edu-main" fill="{theme["ink"]}">{escape(hero["education_zh"])}</text>',
+        f'<text x="181" y="{footer_y + 0.5}" class="edu-en" fill="{theme["muted"]}">·  {escape(hero["education_en"])}</text>',
+        f'<text x="{w - 24}" y="{footer_y}" text-anchor="end" class="repo-mono" fill="{theme["subtle"]}">{escape(hero["handle"])}</text>',
     ]
-    return wrap_svg(w, h, "SF 的主页", lines)
+    return wrap_svg(w, h, hero["title"], lines)
 
 
-def render_blog(theme):
+def render_blog(blog, theme):
     w, h = 900, 186
     tc, tc_wash = theme["accents"]["terracotta"]
-    tl, tl_wash = theme["accents"]["teal"]
-    oc, oc_wash = theme["accents"]["ochre"]
-
     card_y, card_h = 34, 150
-    topics = [
-        ("AI 技术", tc, tc_wash, 66),
-        ("财政金融", tl, tl_wash, 72),
-        ("公司拆解", oc, oc_wash, 72),
-    ]
+
     topic_svg = []
     tx = 28
-    for label, fg, bg, tw in topics:
+    for topic in blog["topics"]:
+        fg, bg = theme["accents"][topic["accent"]]
+        tw = approx_pill_width(topic["label"]) + 10
         topic_svg.append(f'<rect x="{tx}" y="{card_y + 114}" width="{tw}" height="21" rx="10.5" fill="{bg}"/>')
         topic_svg.append(f'<circle cx="{tx + 12}" cy="{card_y + 124.5}" r="2.8" fill="{fg}"/>')
         topic_svg.append(
-            f'<text x="{tx + 20}" y="{card_y + 128}" class="pill" fill="{fg}">{escape(label)}</text>'
+            f'<text x="{tx + 20}" y="{card_y + 128}" class="pill" fill="{fg}">{escape(topic["label"])}</text>'
         )
         tx += tw + 8
+
+    intro_svg = [
+        f'<text x="28" y="{card_y + 68 + i * 21}" class="body-sm" fill="{theme["body"]}">{escape(line)}</text>'
+        for i, line in enumerate(blog["lines"])
+    ]
 
     lines = [
         "<defs>",
         f'<clipPath id="blog-clip"><rect x="1" y="{card_y}" width="{w - 2}" height="{card_h}" rx="14"/></clipPath>',
         "</defs>",
-        *section_header_elements("01", "✍️ 个人博客", "BLOG", "sbf-2.github.io ↗", "terracotta", theme, width=w, right_accent=True),
+        *section_header_elements("01", "✍️ 个人博客", "BLOG", blog["domain"], "terracotta", theme, width=w, right_accent=True),
         f'<rect x="1" y="{card_y}" width="{w - 2}" height="{card_h}" rx="14" fill="{theme["card_bg"]}" stroke="{theme["card_border"]}" stroke-width="1"/>',
         f'<rect x="1" y="{card_y}" width="5" height="{card_h}" fill="{tc}" clip-path="url(#blog-clip)"/>',
-        f'<text x="28" y="{card_y + 38}" class="blog-title" fill="{theme["ink"]}">SF’s Blog</text>',
+        f'<text x="28" y="{card_y + 38}" class="blog-title" fill="{theme["ink"]}">{escape(blog["title"])}</text>',
         f'<rect x="134" y="{card_y + 21}" width="84" height="20" rx="10" fill="{tc_wash}"/>',
-        f'<text x="176" y="{card_y + 34.5}" text-anchor="middle" class="pill" fill="{tc}">个人博客主页</text>',
+        f'<text x="176" y="{card_y + 34.5}" text-anchor="middle" class="pill" fill="{tc}">{escape(blog["badge"])}</text>',
         f'<rect x="{w - 134}" y="{card_y + 19}" width="110" height="28" rx="14" fill="{tc}"/>',
-        f'<text x="{w - 79}" y="{card_y + 37}" text-anchor="middle" class="cta" fill="{theme["cta_text"]}">访问博客 ↗</text>',
-        f'<text x="28" y="{card_y + 68}" class="body-sm" fill="{theme["body"]}">记录学习、思考与探索，分享政治经济、金融市场、AI 与多智能体算法及技术研究中的理解与收获。</text>',
-        f'<text x="28" y="{card_y + 89}" class="body-sm" fill="{theme["body"]}">从具体问题出发，梳理概念与底层机理，在宏观与微观之间切换，将抽象理论逐步落实到实践。</text>',
+        f'<text x="{w - 79}" y="{card_y + 37}" text-anchor="middle" class="cta" fill="{theme["cta_text"]}">{escape(blog["cta"])}</text>',
+        *intro_svg,
         f'<line x1="28" y1="{card_y + 104}" x2="{w - 24}" y2="{card_y + 104}" stroke="{theme["divider"]}" stroke-width="1"/>',
         *topic_svg,
-        f'<text x="{w - 24}" y="{card_y + 128}" text-anchor="end" class="meta" fill="{theme["subtle"]}">点击卡片直达博客主页</text>',
+        f'<text x="{w - 24}" y="{card_y + 128}" text-anchor="end" class="meta" fill="{theme["subtle"]}">{escape(blog["hint"])}</text>',
     ]
     return wrap_svg(w, h, "01 个人博客 SF's Blog", lines)
 
 
-def render_publications(theme):
-    w, h = 900, 102
+def render_publications(publications, theme):
+    w = 900
     tl, tl_wash = theme["accents"]["teal"]
-    card_y, card_h = 34, 66
+    card_y = 34
+    if not publications:
+        card_h = 66
+        h = card_y + card_h + 2
+        lines = [
+            *section_header_elements("02", "论文", "PUBLICATIONS", "Research Archive", "teal", theme, width=w),
+            f'<rect x="1" y="{card_y}" width="{w - 2}" height="{card_h}" rx="14" fill="{theme["card_bg"]}" stroke="{theme["card_border"]}" stroke-width="1"/>',
+            f'<circle cx="29" cy="{card_y + 33}" r="5.5" fill="none" stroke="{tl}" stroke-width="1.8" stroke-dasharray="2 2"/>',
+            f'<circle cx="29" cy="{card_y + 33}" r="2" fill="{tl}"/>',
+            f'<text x="45" y="{card_y + 37.5}" class="body" font-weight="600" fill="{theme["ink"]}">论文目录整理中</text>',
+            f'<text x="150" y="{card_y + 37.5}" class="meta" fill="{theme["muted"]}">·  Selected papers &amp; preprints will be archived here.</text>',
+            f'<rect x="{w - 98}" y="{card_y + 22.5}" width="74" height="21" rx="10.5" fill="{tl_wash}"/>',
+            f'<text x="{w - 61}" y="{card_y + 36.5}" text-anchor="middle" class="pill-mono" fill="{tl}">IN PROGRESS</text>',
+        ]
+        return wrap_svg(w, h, "02 论文 Publications", lines)
+
+    row_h = 56
+    card_h = 24 + len(publications) * row_h
+    h = card_y + card_h + 2
+    rows_svg = []
+    for idx, pub in enumerate(publications):
+        ry = card_y + 28 + idx * row_h
+        if idx > 0:
+            rows_svg.append(
+                f'<line x1="24" y1="{ry - 16}" x2="{w - 24}" y2="{ry - 16}" stroke="{theme["divider"]}" stroke-width="1"/>'
+            )
+        rows_svg.extend([
+            f'<rect x="24" y="{ry - 10}" width="44" height="20" rx="10" fill="{tl_wash}"/>',
+            f'<text x="46" y="{ry + 3.5}" text-anchor="middle" class="pill-mono" fill="{tl}">{escape(str(pub.get("year", "")))}</text>',
+            f'<text x="80" y="{ry + 4}" class="body-strong" fill="{theme["ink"]}">{escape(pub.get("title", ""))}</text>',
+            f'<text x="80" y="{ry + 24}" class="meta" fill="{theme["muted"]}">{escape(pub.get("meta", ""))}</text>',
+        ])
     lines = [
-        *section_header_elements("02", "论文", "PUBLICATIONS", "Research Archive", "teal", theme, width=w),
+        *section_header_elements("02", "论文", "PUBLICATIONS", f"{len(publications)} 篇论文", "teal", theme, width=w),
         f'<rect x="1" y="{card_y}" width="{w - 2}" height="{card_h}" rx="14" fill="{theme["card_bg"]}" stroke="{theme["card_border"]}" stroke-width="1"/>',
-        f'<circle cx="29" cy="{card_y + 33}" r="5.5" fill="none" stroke="{tl}" stroke-width="1.8" stroke-dasharray="2 2"/>',
-        f'<circle cx="29" cy="{card_y + 33}" r="2" fill="{tl}"/>',
-        f'<text x="45" y="{card_y + 37.5}" class="body" font-weight="600" fill="{theme["ink"]}">论文目录整理中</text>',
-        f'<text x="150" y="{card_y + 37.5}" class="meta" fill="{theme["muted"]}">·  Selected papers &amp; preprints will be archived here.</text>',
-        f'<rect x="{w - 98}" y="{card_y + 22.5}" width="74" height="21" rx="10.5" fill="{tl_wash}"/>',
-        f'<text x="{w - 61}" y="{card_y + 36.5}" text-anchor="middle" class="pill-mono" fill="{tl}">IN PROGRESS</text>',
+        *rows_svg,
     ]
     return wrap_svg(w, h, "02 论文 Publications", lines)
 
@@ -253,8 +211,6 @@ def render_section_bar(num, title_zh, title_en, right_text, accent_key, theme):
 
 
 def render_project_card(proj, theme):
-    # Two 450px cards at 50%+50% -> exact 900px width, 14px center gap, x=1..899 flush outer edges.
-    # Row 0 includes 9px bottom breathing room so row gap matches the 14px horizontal gutter.
     w = 450
     card_h = 112
     h = card_h + (11 if proj["row"] == 0 else 2)
@@ -311,26 +267,27 @@ def render_footer_pill(item, theme):
     return wrap_svg(w, h, item["label"], lines)
 
 
-def generate_all(out_dir="assets"):
+def generate_all(config_path="profile.json", out_dir="assets"):
+    cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
     out = Path(out_dir)
     out.mkdir(exist_ok=True)
     for theme_name, theme in THEMES.items():
         files = {
-            f"hero-{theme_name}.svg": render_hero(theme),
-            f"blog-{theme_name}.svg": render_blog(theme),
-            f"publications-{theme_name}.svg": render_publications(theme),
+            f"hero-{theme_name}.svg": render_hero(cfg["hero"], theme),
+            f"blog-{theme_name}.svg": render_blog(cfg["blog"], theme),
+            f"publications-{theme_name}.svg": render_publications(cfg["publications"], theme),
             f"sec-projects-{theme_name}.svg": render_section_bar(
-                "03", "项目", "PROJECTS", f"{len(PROJECTS)} 个公开项目 · 点击卡片查看仓库", "ochre", theme
+                "03", "项目", "PROJECTS", f"{len(cfg['projects'])} 个公开项目 · 点击卡片查看仓库", "ochre", theme
             ),
             f"sec-bookmarks-{theme_name}.svg": render_section_bar(
                 "05", "关注的仓库", "BOOKMARKS", "精选自我的 GitHub Stars", "sage", theme
             ),
         }
-        for proj in PROJECTS:
+        for proj in cfg["projects"]:
             files[f"project-{proj['slug']}-{theme_name}.svg"] = render_project_card(proj, theme)
-        for bm in BOOKMARKS:
+        for bm in cfg["bookmarks"]:
             files[f"bookmark-{bm['slug']}-{theme_name}.svg"] = render_bookmark_card(bm, theme)
-        for item in FOOTER_LINKS:
+        for item in cfg["footer"]:
             files[f"footer-{item['slug']}-{theme_name}.svg"] = render_footer_pill(item, theme)
 
         for filename, content in files.items():

@@ -1,16 +1,14 @@
-<!-- 由 .github/profile.py 生成主页静态卡片，.github/calendar.py 每日自动更新活跃度图表 -->
+<!-- 文本内容请直接编辑 profile.json，提交后 GitHub Actions 会自动重新生成所有双主题卡片 -->
 
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img src="assets/hero-light.svg" width="100%" alt="SF 的主页 · 上海交通大学">
-  </picture>
+  <a href="mailto:song_fei_1@163.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+      <img src="assets/hero-light.svg" width="100%" alt="SF 的主页 · 上海交通大学 · 点击发送邮件至 song_fei_1@163.com">
+    </picture>
+  </a>
 </p>
-
-```text
-song_fei_1@163.com
-```
 
 <p>
   <a href="https://sbf-2.github.io/">

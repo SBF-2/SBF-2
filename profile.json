@@ -1,0 +1,129 @@
+{
+  "hero": {
+    "kicker": "SF / SBF-2",
+    "kicker_sub": "PERSONAL HOMEPAGE",
+    "title": "SF 的主页",
+    "tags": [
+      { "label": "Multi-Agent", "accent": "terracotta", "mono": true },
+      { "label": "RL", "accent": "teal", "mono": true },
+      { "label": "World Model", "accent": "indigo", "mono": true },
+      { "label": "金融量化", "accent": "ochre", "mono": false }
+    ],
+    "greeting": "欢迎来到我的主页 👏",
+    "bio": [
+      "我的研究方向主要是多智能体长时序博弈以及博弈环境/对手表征建模 🎰",
+      "我坚信，每一个问题都是回到数学上去寻找根源和解答方法 🧮"
+    ],
+    "contact_prefix": "对我的项目或者研究感兴趣或者有疑问的可以联系 📮：",
+    "email": "song_fei_1@163.com",
+    "education_zh": "上海交通大学",
+    "education_en": "Shanghai Jiao Tong University",
+    "handle": "github.com/SBF-2"
+  },
+  "blog": {
+    "title": "SF’s Blog",
+    "badge": "个人博客主页",
+    "cta": "访问博客 ↗",
+    "domain": "sbf-2.github.io ↗",
+    "lines": [
+      "记录学习、思考与探索，分享政治经济、金融市场、AI 与多智能体算法及技术研究中的理解与收获。",
+      "从具体问题出发，梳理概念与底层机理，在宏观与微观之间切换，将抽象理论逐步落实到实践。"
+    ],
+    "topics": [
+      { "label": "AI 技术", "accent": "terracotta" },
+      { "label": "财政金融", "accent": "teal" },
+      { "label": "公司拆解", "accent": "ochre" }
+    ],
+    "hint": "点击卡片直达博客主页"
+  },
+  "publications": [],
+  "projects": [
+    {
+      "slug": "prmv2",
+      "side": "left",
+      "row": 0,
+      "name": "PRMv2",
+      "repo": "SBF-2/PRMv2",
+      "tag": "Python",
+      "accent": "terracotta",
+      "desc": "PRM 第二版研究代码，使用 Python 实现。"
+    },
+    {
+      "slug": "self-exp",
+      "side": "right",
+      "row": 0,
+      "name": "Self_Exp",
+      "repo": "SBF-2/Self_Exp",
+      "tag": "Python",
+      "accent": "teal",
+      "desc": "个人研究与算法探索项目，使用 Python。"
+    },
+    {
+      "slug": "code-gen",
+      "side": "left",
+      "row": 1,
+      "name": "code-generation",
+      "repo": "SBF-2/code-generation",
+      "tag": "GPT API",
+      "accent": "ochre",
+      "desc": "使用 GPT API 生成代码的学习实践，附可执行程序。"
+    },
+    {
+      "slug": "blog",
+      "side": "right",
+      "row": 1,
+      "name": "个人博客",
+      "repo": "SBF-2/SBF-2.github.io",
+      "tag": "Jekyll",
+      "accent": "indigo",
+      "desc": "基于 Jekyll 的研究博客，记录技术、金融学习与生活。"
+    }
+  ],
+  "bookmarks": [
+    {
+      "slug": "minari",
+      "side": "left",
+      "row": 0,
+      "name": "Minari",
+      "owner": "Farama-Foundation",
+      "tag": "Offline RL",
+      "accent": "sage",
+      "desc": "离线强化学习标准数据集库"
+    },
+    {
+      "slug": "d4rl",
+      "side": "right",
+      "row": 0,
+      "name": "D4RL",
+      "owner": "Farama-Foundation",
+      "tag": "Benchmark",
+      "accent": "teal",
+      "desc": "离线强化学习评测基准套件"
+    },
+    {
+      "slug": "ai-scientist",
+      "side": "left",
+      "row": 1,
+      "name": "AI Scientist v2",
+      "owner": "SakanaAI",
+      "tag": "AutoResearch",
+      "accent": "indigo",
+      "desc": "自动化科学研究探索框架"
+    },
+    {
+      "slug": "quant-wiki",
+      "side": "right",
+      "row": 1,
+      "name": "Quant Wiki",
+      "owner": "LLMQuant",
+      "tag": "Quant",
+      "accent": "ochre",
+      "desc": "量化金融与研究资料整理"
+    }
+  ],
+  "footer": [
+    { "slug": "repos", "label": "全部仓库", "sub": "Repositories", "accent": "terracotta" },
+    { "slug": "stars", "label": "星标收藏", "sub": "Stars", "accent": "teal" },
+    { "slug": "about", "label": "关于我", "sub": "About", "accent": "ochre" }
+  ]
+}
