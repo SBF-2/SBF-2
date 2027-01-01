@@ -4,7 +4,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img src="assets/hero-light.svg" width="100%" alt="SF 的研究手记 · 上海交通大学">
+    <img src="assets/hero-light.svg" width="100%" alt="SF 的主页 · 上海交通大学">
   </picture>
 </p>
 
