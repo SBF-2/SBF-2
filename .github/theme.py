@@ -30,6 +30,7 @@ THEMES = {
             "indigo": ("#52649b", "#edeff6"),
             "sage": ("#548562", "#ebf3ed"),
         },
+        "email_border": "#e5bfb2",
         "palette": [
             "#c85a3a",  # terracotta vermilion
             "#2f6f7e",  # academic teal
@@ -63,6 +64,7 @@ THEMES = {
             "indigo": ("#748ac7", "#1c2130"),
             "sage": ("#67a378", "#19261e"),
         },
+        "email_border": "#5e3326",
         "palette": [
             "#e07353",  # luminous terracotta
             "#469db0",  # bright academic teal

@@ -57,10 +57,11 @@ def render_hero(hero, theme):
     bio_lines = hero["bio"]
     bio_start_y = 136
     bio_pitch = 23
-    contact_y = bio_start_y + len(bio_lines) * bio_pitch
-    divider_y = contact_y + 23
+    divider_y = bio_start_y + len(bio_lines) * bio_pitch + 4
     footer_y = divider_y + 27
-    h = footer_y + 26
+    card_h = footer_y + 24
+    # Include 8px transparent bottom breathing room so the attached contact strip has a 12px bento gap
+    h = card_h + 10
 
     tc, _ = theme["accents"]["terracotta"]
     tl, _ = theme["accents"]["teal"]
@@ -85,18 +86,18 @@ def render_hero(hero, theme):
         for idx, line in enumerate(bio_lines)
     ]
 
-    cy_motif = round(h * 0.56)
+    cy_motif = round(card_h * 0.56)
     lines = [
         "<defs>",
-        f'<clipPath id="hero-clip"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14"/></clipPath>',
+        f'<clipPath id="hero-clip"><rect x="1" y="1" width="{w - 2}" height="{card_h}" rx="14"/></clipPath>',
         "</defs>",
-        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{theme["card_bg"]}" stroke="{theme["card_border"]}" stroke-width="1"/>',
+        f'<rect x="1" y="1" width="{w - 2}" height="{card_h}" rx="14" fill="{theme["card_bg"]}" stroke="{theme["card_border"]}" stroke-width="1"/>',
         '<g clip-path="url(#hero-clip)" fill="none" stroke-linecap="round">',
-        f'<circle cx="842" cy="{cy_motif}" r="118" stroke="{tc}" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.20"/>',
-        f'<path d="M 842 {cy_motif - 90} A 90 90 0 0 1 932 {cy_motif}" stroke="{tc}" stroke-width="10" opacity="0.16"/>',
-        f'<path d="M 752 {cy_motif} A 90 90 0 0 1 842 {cy_motif - 90}" stroke="{tl}" stroke-width="10" opacity="0.14"/>',
-        f'<path d="M 842 {cy_motif + 90} A 90 90 0 0 1 752 {cy_motif}" stroke="{oc}" stroke-width="10" opacity="0.14"/>',
-        f'<circle cx="842" cy="{cy_motif}" r="56" stroke="{theme["ring_guide"]}" stroke-width="1" opacity="0.26"/>',
+        f'<circle cx="842" cy="{cy_motif}" r="112" stroke="{tc}" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.20"/>',
+        f'<path d="M 842 {cy_motif - 86} A 86 86 0 0 1 928 {cy_motif}" stroke="{tc}" stroke-width="10" opacity="0.16"/>',
+        f'<path d="M 756 {cy_motif} A 86 86 0 0 1 842 {cy_motif - 86}" stroke="{tl}" stroke-width="10" opacity="0.14"/>',
+        f'<path d="M 842 {cy_motif + 86} A 86 86 0 0 1 756 {cy_motif}" stroke="{oc}" stroke-width="10" opacity="0.14"/>',
+        f'<circle cx="842" cy="{cy_motif}" r="54" stroke="{theme["ring_guide"]}" stroke-width="1" opacity="0.26"/>',
         "</g>",
         f'<rect x="24" y="1" width="54" height="3" rx="1.5" fill="{tc}"/>',
         f'<circle cx="28" cy="31" r="3.5" fill="{tc}"/>',
@@ -106,9 +107,6 @@ def render_hero(hero, theme):
         f'<text x="24" y="79" class="hero-title" fill="{theme["ink"]}">{escape(hero["title"])}</text>',
         f'<text x="24" y="111" class="body-strong" fill="{theme["ink"]}">{escape(hero["greeting"])}</text>',
         *bio_svg,
-        f'<text x="24" y="{contact_y}" class="body" fill="{theme["body"]}">{escape(hero["contact_prefix"])}'
-        f'<tspan class="email-mono" fill="{tc}">{escape(hero["email"])}</tspan>'
-        f'<tspan class="meta" fill="{tc}"> ↗</tspan></text>',
         f'<line x1="24" y1="{divider_y}" x2="{w - 24}" y2="{divider_y}" stroke="{theme["divider"]}" stroke-width="1"/>',
         f'<rect x="24" y="{footer_y - 14}" width="60" height="21" rx="10.5" fill="{theme["pill_bg"]}"/>',
         f'<text x="54" y="{footer_y}" text-anchor="middle" class="pill" fill="{theme["pill_fg"]}">求学经历</text>',
@@ -117,6 +115,30 @@ def render_hero(hero, theme):
         f'<text x="{w - 24}" y="{footer_y}" text-anchor="end" class="repo-mono" fill="{theme["subtle"]}">{escape(hero["handle"])}</text>',
     ]
     return wrap_svg(w, h, hero["title"], lines)
+
+
+def render_contact_text(hero, theme):
+    # 65% of 900 = 585px; right 7px transparent gutter pairs with email card's left 7px -> 14px exact gap.
+    w, h = 585, 48
+    lines = [
+        f'<rect x="1" y="1" width="577" height="46" rx="12" fill="{theme["card_bg"]}" stroke="{theme["card_border"]}" stroke-width="1"/>',
+        f'<text x="22" y="28.5" class="body-sm" fill="{theme["body"]}">{escape(hero["contact_prefix"])}</text>',
+        f'<text x="558" y="28" text-anchor="end" class="meta" fill="{theme["subtle"]}">→</text>',
+    ]
+    return wrap_svg(w, h, "联系方式说明", lines)
+
+
+def render_contact_email(hero, theme):
+    # 35% of 900 = 315px; left 7px transparent gutter -> flush right edge at x=899.
+    w, h = 315, 48
+    tc, tc_wash = theme["accents"]["terracotta"]
+    lines = [
+        f'<rect x="7" y="1" width="307" height="46" rx="12" fill="{tc_wash}" stroke="{theme["email_border"]}" stroke-width="1"/>',
+        f'<circle cx="27" cy="24" r="3.5" fill="{tc}"/>',
+        f'<text x="40" y="28.5" class="email-mono" fill="{tc}">{escape(hero["email"])}</text>',
+        f'<text x="296" y="28" text-anchor="end" class="pill" fill="{tc}">发邮件 ↗</text>',
+    ]
+    return wrap_svg(w, h, f"发送邮件至 {hero['email']}", lines)
 
 
 def render_blog(blog, theme):
@@ -274,6 +296,8 @@ def generate_all(config_path="profile.json", out_dir="assets"):
     for theme_name, theme in THEMES.items():
         files = {
             f"hero-{theme_name}.svg": render_hero(cfg["hero"], theme),
+            f"hero-contact-text-{theme_name}.svg": render_contact_text(cfg["hero"], theme),
+            f"hero-contact-email-{theme_name}.svg": render_contact_email(cfg["hero"], theme),
             f"blog-{theme_name}.svg": render_blog(cfg["blog"], theme),
             f"publications-{theme_name}.svg": render_publications(cfg["publications"], theme),
             f"sec-projects-{theme_name}.svg": render_section_bar(

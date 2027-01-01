@@ -1,13 +1,12 @@
 <!-- 文本内容请直接编辑 profile.json，提交后 GitHub Actions 会自动重新生成所有双主题卡片 -->
 
 <p>
-  <a href="mailto:song_fei_1@163.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-      <img src="assets/hero-light.svg" width="100%" alt="SF 的主页 · 上海交通大学 · 点击发送邮件至 song_fei_1@163.com">
-    </picture>
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img src="assets/hero-light.svg" width="100%" alt="SF 的主页 · 上海交通大学">
+  </picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-contact-text-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/hero-contact-text-light.svg"><img src="assets/hero-contact-text-light.svg" width="65%" alt="对我的项目或者研究感兴趣或者有疑问的可以联系"></picture><a href="mailto:song_fei_1@163.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-contact-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/hero-contact-email-light.svg"><img src="assets/hero-contact-email-light.svg" width="35%" alt="发送邮件至 song_fei_1@163.com"></picture></a>
 </p>
 
 <p>
