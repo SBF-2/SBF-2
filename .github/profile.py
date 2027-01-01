@@ -104,7 +104,9 @@ BASE_CSS = (
     f".sec-right{{font-family:{SANS};font-size:11px}}"
     f".sec-right-accent{{font-family:{MONO};font-size:11px;font-weight:600}}"
     f".hero-title{{font-family:{SANS};font-size:27px;font-weight:700;letter-spacing:-0.4px}}"
+    f".body-strong{{font-family:{SANS};font-size:13.5px;font-weight:700}}"
     f".body{{font-family:{SANS};font-size:13px}}"
+    f".email-mono{{font-family:{MONO};font-size:12.5px;font-weight:600}}"
     f".body-sm{{font-family:{SANS};font-size:12.5px}}"
     f".edu-main{{font-family:{SANS};font-size:12.5px;font-weight:600}}"
     f".edu-en{{font-family:{SERIF};font-size:12px;font-style:italic}}"
@@ -130,25 +132,27 @@ def wrap_svg(width, height, label, body_lines):
 
 
 def render_hero(theme):
-    w, h = 900, 206
+    w, h = 900, 258
     tc, tc_wash = theme["accents"]["terracotta"]
     tl, tl_wash = theme["accents"]["teal"]
+    idg, idg_wash = theme["accents"]["indigo"]
     oc, oc_wash = theme["accents"]["ochre"]
 
     pills = [
-        ("强化学习", tc, tc_wash, 64),
-        ("语言模型", tl, tl_wash, 64),
-        ("金融市场", oc, oc_wash, 64),
+        ("Multi-Agent", tc, tc_wash, 86, "pill-mono"),
+        ("RL", tl, tl_wash, 38, "pill-mono"),
+        ("World Model", idg, idg_wash, 88, "pill-mono"),
+        ("金融量化", oc, oc_wash, 66, "pill"),
     ]
     pill_svg = []
     px = w - 24
-    for text, fg, bg, pw in reversed(pills):
+    for text, fg, bg, pw, cls in reversed(pills):
         px -= pw
         pill_svg.append(f'<rect x="{px}" y="20" width="{pw}" height="22" rx="11" fill="{bg}"/>')
         pill_svg.append(
-            f'<text x="{px + pw / 2:.1f}" y="34.5" text-anchor="middle" class="pill" fill="{fg}">{escape(text)}</text>'
+            f'<text x="{px + pw / 2:.1f}" y="34.5" text-anchor="middle" class="{cls}" fill="{fg}">{escape(text)}</text>'
         )
-        px -= 8
+        px -= 7
 
     lines = [
         "<defs>",
@@ -156,28 +160,30 @@ def render_hero(theme):
         "</defs>",
         f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{theme["card_bg"]}" stroke="{theme["card_border"]}" stroke-width="1"/>',
         '<g clip-path="url(#hero-clip)" fill="none" stroke-linecap="round">',
-        f'<circle cx="842" cy="118" r="108" stroke="{tc}" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.20"/>',
-        f'<path d="M 842 36 A 82 82 0 0 1 924 118" stroke="{tc}" stroke-width="10" opacity="0.16"/>',
-        f'<path d="M 760 118 A 82 82 0 0 1 842 36" stroke="{tl}" stroke-width="10" opacity="0.14"/>',
-        f'<path d="M 842 200 A 82 82 0 0 1 760 118" stroke="{oc}" stroke-width="10" opacity="0.14"/>',
-        f'<circle cx="842" cy="118" r="52" stroke="{theme["ring_guide"]}" stroke-width="1" opacity="0.26"/>',
+        f'<circle cx="842" cy="144" r="118" stroke="{tc}" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.20"/>',
+        f'<path d="M 842 54 A 90 90 0 0 1 932 144" stroke="{tc}" stroke-width="10" opacity="0.16"/>',
+        f'<path d="M 752 144 A 90 90 0 0 1 842 54" stroke="{tl}" stroke-width="10" opacity="0.14"/>',
+        f'<path d="M 842 234 A 90 90 0 0 1 752 144" stroke="{oc}" stroke-width="10" opacity="0.14"/>',
+        f'<circle cx="842" cy="144" r="56" stroke="{theme["ring_guide"]}" stroke-width="1" opacity="0.26"/>',
         "</g>",
         f'<rect x="24" y="1" width="54" height="3" rx="1.5" fill="{tc}"/>',
         f'<circle cx="28" cy="31" r="3.5" fill="{tc}"/>',
         f'<text x="39" y="34.5" class="kicker" fill="{theme["ink"]}">SF / SBF-2</text>',
-        f'<text x="122" y="34.5" class="kicker-sub" fill="{theme["muted"]}">· NOTES &amp; RESEARCH</text>',
+        f'<text x="122" y="34.5" class="kicker-sub" fill="{theme["muted"]}">· PERSONAL HOMEPAGE</text>',
         *pill_svg,
-        f'<text x="24" y="80" class="hero-title" fill="{theme["ink"]}">SF 的研究手记</text>',
-        f'<text x="24" y="110" class="body" fill="{theme["body"]}">我喜欢从一个问题开始，把读论文、做实验和看财报时记下的东西整理成文章。</text>',
-        f'<text x="24" y="131" class="body" fill="{theme["body"]}">最近关注强化学习、语言模型与金融市场。</text>',
-        f'<line x1="24" y1="154" x2="{w - 24}" y2="154" stroke="{theme["divider"]}" stroke-width="1"/>',
-        f'<rect x="24" y="167" width="60" height="21" rx="10.5" fill="{theme["pill_bg"]}"/>',
-        f'<text x="54" y="181" text-anchor="middle" class="pill" fill="{theme["pill_fg"]}">求学经历</text>',
-        f'<text x="96" y="181.5" class="edu-main" fill="{theme["ink"]}">上海交通大学</text>',
-        f'<text x="181" y="181.5" class="edu-en" fill="{theme["muted"]}">·  Shanghai Jiao Tong University</text>',
-        f'<text x="{w - 24}" y="181" text-anchor="end" class="repo-mono" fill="{theme["subtle"]}">github.com/SBF-2</text>',
+        f'<text x="24" y="79" class="hero-title" fill="{theme["ink"]}">SF 的主页</text>',
+        f'<text x="24" y="111" class="body-strong" fill="{theme["ink"]}">欢迎来到我的主页 👏</text>',
+        f'<text x="24" y="136" class="body" fill="{theme["body"]}">我的研究方向主要是多智能体长时序博弈以及博弈环境/对手表征建模 🎰</text>',
+        f'<text x="24" y="159" class="body" fill="{theme["body"]}">我坚信，每一个问题都是回到数学上去寻找根源和解答方法 🧮</text>',
+        f'<text x="24" y="182" class="body" fill="{theme["body"]}">对我的项目或者研究感兴趣或者有疑问的可以联系 📮：<tspan class="email-mono" fill="{tc}">song_fei_1@163.com</tspan></text>',
+        f'<line x1="24" y1="205" x2="{w - 24}" y2="205" stroke="{theme["divider"]}" stroke-width="1"/>',
+        f'<rect x="24" y="218" width="60" height="21" rx="10.5" fill="{theme["pill_bg"]}"/>',
+        f'<text x="54" y="232" text-anchor="middle" class="pill" fill="{theme["pill_fg"]}">求学经历</text>',
+        f'<text x="96" y="232.5" class="edu-main" fill="{theme["ink"]}">上海交通大学</text>',
+        f'<text x="181" y="232.5" class="edu-en" fill="{theme["muted"]}">·  Shanghai Jiao Tong University</text>',
+        f'<text x="{w - 24}" y="232" text-anchor="end" class="repo-mono" fill="{theme["subtle"]}">github.com/SBF-2</text>',
     ]
-    return wrap_svg(w, h, "SF 的研究手记", lines)
+    return wrap_svg(w, h, "SF 的主页", lines)
 
 
 def render_blog(theme):

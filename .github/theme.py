@@ -2,7 +2,7 @@
 
 OWNER = "SBF-2"
 
-SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace"
 SERIF = "Georgia,'Times New Roman',serif"
 
