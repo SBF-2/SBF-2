@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="570" viewBox="0 0 440 570" role="img" aria-label="每月活跃度">
+<style>text{font-family:Georgia,"Noto Serif SC",serif;fill:#49443c}@media(prefers-color-scheme:dark){text{fill:#d9d1c3}}</style>
+<title>每月活跃度 · 13 次贡献</title>
+<text x="20" y="30" font-size="21" font-weight="bold">每月活跃度</text>
+<text x="20" y="55" font-size="12">2026-02 — 2027-01 · GitHub 贡献次数</text>
+<rect x="20" y="325" width="9" height="9" rx="2" fill="#638b78"/>
+<text x="38" y="335" font-size="12">2026-02</text>
+<text x="420" y="335" text-anchor="end" font-size="12">0 · 0%</text>
+<rect x="20" y="343" width="9" height="9" rx="2" fill="#b18a56"/>
+<text x="38" y="353" font-size="12">2026-03</text>
+<text x="420" y="353" text-anchor="end" font-size="12">0 · 0%</text>
+<rect x="20" y="361" width="9" height="9" rx="2" fill="#7e8dba"/>
+<text x="38" y="371" font-size="12">2026-04</text>
+<text x="420" y="371" text-anchor="end" font-size="12">0 · 0%</text>
+<rect x="20" y="379" width="9" height="9" rx="2" fill="#bb7971"/>
+<text x="38" y="389" font-size="12">2026-05</text>
+<text x="420" y="389" text-anchor="end" font-size="12">0 · 0%</text>
+<rect x="20" y="397" width="9" height="9" rx="2" fill="#92a36a"/>
+<text x="38" y="407" font-size="12">2026-06</text>
+<text x="420" y="407" text-anchor="end" font-size="12">0 · 0%</text>
+<rect x="20" y="415" width="9" height="9" rx="2" fill="#a687a5"/>
+<text x="38" y="425" font-size="12">2026-07</text>
+<text x="420" y="425" text-anchor="end" font-size="12">0 · 0%</text>
+<rect x="20" y="433" width="9" height="9" rx="2" fill="#638f9a"/>
+<text x="38" y="443" font-size="12">2026-08</text>
+<text x="420" y="443" text-anchor="end" font-size="12">0 · 0%</text>
+<rect x="20" y="451" width="9" height="9" rx="2" fill="#c0a36c"/>
+<text x="38" y="461" font-size="12">2026-09</text>
+<text x="420" y="461" text-anchor="end" font-size="12">0 · 0%</text>
+<rect x="20" y="469" width="9" height="9" rx="2" fill="#8a8276"/>
+<text x="38" y="479" font-size="12">2026-10</text>
+<text x="420" y="479" text-anchor="end" font-size="12">0 · 0%</text>
+<path d="M220 190 L220.000 80.000 A110 110 0 0 1 310.528 127.513 Z" fill="#b59a94"><title>2026-11 · 2 次贡献 · 15.4%</title></path>
+<rect x="20" y="487" width="9" height="9" rx="2" fill="#b59a94"/>
+<text x="38" y="497" font-size="12">2026-11</text>
+<text x="420" y="497" text-anchor="end" font-size="12">2 · 15%</text>
+<path d="M220 190 L310.528 127.513 A110 110 0 1 1 117.148 229.007 Z" fill="#748b65"><title>2026-12 · 7 次贡献 · 53.8%</title></path>
+<rect x="20" y="505" width="9" height="9" rx="2" fill="#748b65"/>
+<text x="38" y="515" font-size="12">2026-12</text>
+<text x="420" y="515" text-anchor="end" font-size="12">7 · 54%</text>
+<path d="M220 190 L117.148 229.007 A110 110 0 0 1 220.000 80.000 Z" fill="#9a95ba"><title>2027-01 · 4 次贡献 · 30.8%</title></path>
+<rect x="20" y="523" width="9" height="9" rx="2" fill="#9a95ba"/>
+<text x="38" y="533" font-size="12">2027-01</text>
+<text x="420" y="533" text-anchor="end" font-size="12">4 · 31%</text>
+</svg>

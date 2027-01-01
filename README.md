@@ -10,13 +10,11 @@
 
 ---
 
-### `01`　随笔与笔记　·　*Journal*
+## ✍️ 个人博客
 
-[SF’s Blog](https://sbf-2.github.io/)　/　[按时间阅读](https://sbf-2.github.io/?sort=old)　/　[RSS](https://sbf-2.github.io/feed.xml)
+### [SF’s Blog ↗](https://sbf-2.github.io/)
 
-[AI 技术](https://sbf-2.github.io/?topic=AI技术)　模型如何理解数据？从词向量、算法到实现细节。<br>
-[财政金融](https://sbf-2.github.io/?topic=财政金融)　读政策和市场数据，追踪资金的流向。<br>
-[公司拆解](https://sbf-2.github.io/?topic=公司拆解)　从一张财报读起，弄清一家公司如何赚钱。
+记录学习、思考与探索，分享政治经济、金融市场、AI 与多智能体算法及技术研究中的理解与收获。从具体问题出发，梳理概念与底层机理，在宏观与微观之间切换，将抽象理论逐步落实到实践。
 
 ### `02`　论文　·　*Publications*
 
@@ -29,13 +27,22 @@
 
 ### `03`　项目　·　*Projects*
 
-- [PRMv2](https://github.com/SBF-2/PRMv2)　PRM 的第二版研究代码。
-- [code-generation](https://github.com/SBF-2/code-generation)　用 GPT API 生成代码的练习，附可执行程序。
-- [SBF-2.github.io](https://github.com/SBF-2/SBF-2.github.io)　个人博客，使用 Jekyll 整理和发布笔记。
+| 项目 | 简介 |
+| --- | --- |
+| [PRMv2](https://github.com/SBF-2/PRMv2) | PRM 第二版研究代码，使用 Python。 |
+| [Self_Exp](https://github.com/SBF-2/Self_Exp) | 个人探索项目，使用 Python。 |
+| [code-generation](https://github.com/SBF-2/code-generation) | 使用 GPT API 生成代码的学习实践，附可执行程序。 |
+| [个人博客](https://github.com/SBF-2/SBF-2.github.io) | 基于 Jekyll 的博客，记录研究、金融学习与生活。 |
 
-### `04`　每日活动　·　*Activity*
+### `04`　活跃度概览　·　*Activity*
 
-[![GitHub 每日贡献记录，颜色越深表示当日贡献越多](activity.svg)](https://github.com/SBF-2?tab=overview)
+<p>
+  <img src="assets/activity-monthly.svg" width="32%" alt="近十二个月各月 GitHub 贡献次数及占比">
+  <img src="assets/activity-weekly.svg" width="32%" alt="近七天各日 GitHub 贡献次数及占比">
+  <img src="assets/activity-projects.svg" width="32%" alt="近一年主要公开项目提交次数及占比">
+</p>
+
+每月图展示近 12 个自然月（含当月），每周图展示最近 7 天。扇形面积表示所示期间的次数占比，图例列出次数与占比。项目图统计近一年公开仓库的提交贡献，涵盖参与的他人仓库，不代表投入时长。数据由 GitHub 提供，每日自动更新。
 
 ### `05`　关注的仓库　·　*Bookmarks*
 

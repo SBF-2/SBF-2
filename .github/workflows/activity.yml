@@ -1,4 +1,4 @@
-name: Refresh contribution calendar
+name: Refresh activity charts
 on:
   schedule:
     - cron: '23 16 * * *'
@@ -10,16 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Render daily activity
+      - name: Render activity charts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api graphql -f query='query { user(login:"SBF-2"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}' | python3 .github/calendar.py
-      - name: Save updated calendar
+          gh api graphql -f query='query { user(login:"SBF-2"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}} commitContributionsByRepository(maxRepositories:100){repository{nameWithOwner url isPrivate} contributions{totalCount}}}}}' | python3 .github/calendar.py
+      - name: Save updated charts
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add activity.svg
+          git add assets/activity-*.svg
           git diff --cached --quiet && exit 0
-          git commit -m 'Refresh daily activity calendar'
+          git commit -m 'Refresh activity charts'
           git push

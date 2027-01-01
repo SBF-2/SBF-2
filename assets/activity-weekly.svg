@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="570" viewBox="0 0 440 570" role="img" aria-label="每周活跃度">
+<style>text{font-family:Georgia,"Noto Serif SC",serif;fill:#49443c}@media(prefers-color-scheme:dark){text{fill:#d9d1c3}}</style>
+<title>每周活跃度 · 10 次贡献</title>
+<text x="20" y="30" font-size="21" font-weight="bold">每周活跃度</text>
+<text x="20" y="55" font-size="12">2026-12-26 — 2027-01-01 · 近七天每日贡献</text>
+<rect x="20" y="325" width="9" height="9" rx="2" fill="#638b78"/>
+<text x="38" y="335" font-size="12">2026-12-26</text>
+<text x="420" y="335" text-anchor="end" font-size="12">0 · 0%</text>
+<rect x="20" y="343" width="9" height="9" rx="2" fill="#b18a56"/>
+<text x="38" y="353" font-size="12">2026-12-27</text>
+<text x="420" y="353" text-anchor="end" font-size="12">0 · 0%</text>
+<path d="M220 190 L220.000 80.000 A110 110 0 0 1 324.616 156.008 Z" fill="#7e8dba"><title>2026-12-28 · 2 次贡献 · 20.0%</title></path>
+<rect x="20" y="361" width="9" height="9" rx="2" fill="#7e8dba"/>
+<text x="38" y="371" font-size="12">2026-12-28</text>
+<text x="420" y="371" text-anchor="end" font-size="12">2 · 20%</text>
+<path d="M220 190 L324.616 156.008 A110 110 0 0 1 155.344 278.992 Z" fill="#bb7971"><title>2026-12-29 · 4 次贡献 · 40.0%</title></path>
+<rect x="20" y="379" width="9" height="9" rx="2" fill="#bb7971"/>
+<text x="38" y="389" font-size="12">2026-12-29</text>
+<text x="420" y="389" text-anchor="end" font-size="12">4 · 40%</text>
+<rect x="20" y="397" width="9" height="9" rx="2" fill="#92a36a"/>
+<text x="38" y="407" font-size="12">2026-12-30</text>
+<text x="420" y="407" text-anchor="end" font-size="12">0 · 0%</text>
+<rect x="20" y="415" width="9" height="9" rx="2" fill="#a687a5"/>
+<text x="38" y="425" font-size="12">2026-12-31</text>
+<text x="420" y="425" text-anchor="end" font-size="12">0 · 0%</text>
+<path d="M220 190 L155.344 278.992 A110 110 0 0 1 220.000 80.000 Z" fill="#638f9a"><title>2027-01-01 · 4 次贡献 · 40.0%</title></path>
+<rect x="20" y="433" width="9" height="9" rx="2" fill="#638f9a"/>
+<text x="38" y="443" font-size="12">2027-01-01</text>
+<text x="420" y="443" text-anchor="end" font-size="12">4 · 40%</text>
+</svg>
