@@ -10,7 +10,7 @@
 
 ---
 
-## ✍️ 个人博客
+## `01`　✍️ 个人博客　·　*Blog*
 
 ### [SF’s Blog ↗](https://sbf-2.github.io/)
 
@@ -36,13 +36,13 @@
 
 ### `04`　活跃度概览　·　*Activity*
 
-<p>
-  <img src="assets/activity-monthly.svg" width="32%" alt="近十二个月各月 GitHub 贡献次数及占比">
-  <img src="assets/activity-weekly.svg" width="32%" alt="近七天各日 GitHub 贡献次数及占比">
-  <img src="assets/activity-projects.svg" width="32%" alt="近一年主要公开项目提交次数及占比">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
+  <img src="assets/activity-light.svg" width="100%" alt="GitHub 活跃度概览：每月活跃度、每周活跃度与主要活跃项目">
+</picture>
 
-每月图展示近 12 个自然月（含当月），每周图展示最近 7 天。扇形面积表示所示期间的次数占比，图例列出次数与占比。项目图统计近一年公开仓库的提交贡献，涵盖参与的他人仓库，不代表投入时长。数据由 GitHub 提供，每日自动更新。
+每月图展示近 12 个自然月（含当月），每周图展示最近 7 天，底部进度条标示各时段活跃分布；项目图统计近一年公开仓库的提交贡献（含参与的他人仓库），不代表投入时长。数据由 GitHub 提供，每日自动更新。
 
 ### `05`　关注的仓库　·　*Bookmarks*
 
