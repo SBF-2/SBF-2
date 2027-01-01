@@ -7,60 +7,10 @@ from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
-OWNER = "SBF-2"
+from theme import MONO, OWNER, SANS, SERIF, THEMES, section_header_elements
+
 WEEKDAYS_ZH = ("一", "二", "三", "四", "五", "六", "日")
 MAX_SLICES = 5
-
-THEMES = {
-    "light": {
-        "card_bg": "#fbfaf8",
-        "card_border": "#e4e0d8",
-        "divider": "#ece8e0",
-        "ink": "#202427",
-        "muted": "#6c7278",
-        "subtle": "#94999f",
-        "pill_bg": "#f2efe9",
-        "pill_fg": "#5f5a52",
-        "track": "#ebe7df",
-        "ring_guide": "#d7d2c8",
-        "bar_track": "#ebe7df",
-        "accent": "#c85a3a",
-        "slice_text": "#ffffff",
-        "palette": [
-            "#c85a3a",  # terracotta vermilion
-            "#2f6f7e",  # academic teal
-            "#c9842c",  # warm ochre
-            "#52649b",  # slate indigo
-            "#548562",  # botanical sage
-            "#995c78",  # muted plum
-        ],
-        "other": "#8f8981",
-    },
-    "dark": {
-        "card_bg": "#161b22",
-        "card_border": "#30363d",
-        "divider": "#262c35",
-        "ink": "#e6edf3",
-        "muted": "#8b949e",
-        "subtle": "#6e7681",
-        "pill_bg": "#21262d",
-        "pill_fg": "#adbac7",
-        "track": "#242a33",
-        "ring_guide": "#333a44",
-        "bar_track": "#242a33",
-        "accent": "#e07353",
-        "slice_text": "#ffffff",
-        "palette": [
-            "#e07353",  # luminous terracotta
-            "#469db0",  # bright academic teal
-            "#cf943a",  # warm amber
-            "#748ac7",  # soft indigo
-            "#67a378",  # fresh sage
-            "#b57693",  # soft mauve
-        ],
-        "other": "#7d8590",
-    },
-}
 
 
 def fmt_pct(value, total):
@@ -167,7 +117,6 @@ def render_card(ox, oy, spec, theme):
                 )
             angle += sweep
 
-        # Crisp parallel slice cuts drawn cleanly on top
         if len(boundaries) > 1:
             for b_angle in boundaries:
                 x1 = cx + (r_in - 1) * math.cos(b_angle)
@@ -179,7 +128,6 @@ def render_card(ox, oy, spec, theme):
                 )
         parts.extend(pct_labels)
 
-        # Center KPI readout
         num_size = 26 if total < 1000 else 21
         parts.append(
             f'<text x="{cx:.1f}" y="{cy + 5:.1f}" text-anchor="middle" class="kpi" font-size="{num_size}" fill="{theme["ink"]}">{total}</text>'
@@ -195,7 +143,6 @@ def render_card(ox, oy, spec, theme):
             f'<text x="{cx:.1f}" y="{cy + 20:.1f}" text-anchor="middle" class="kpi-unit" fill="{theme["subtle"]}">暂无记录</text>'
         )
 
-    # Legend rows (up to MAX_SLICES rows, cleanly spaced)
     legend_top = oy + 231
     row_pitch = 19.5
     bar_x = ox + 148
@@ -219,14 +166,13 @@ def render_card(ox, oy, spec, theme):
             f'<text x="{cx:.1f}" y="{oy + 272}" text-anchor="middle" class="sub" fill="{theme["subtle"]}">该时段内暂无公开贡献记录</text>'
         )
 
-    # Bottom rhythm strip / scope footer
     foot_y = oy + 322
     parts.append(
         f'<line x1="{ox + 20}" y1="{foot_y}" x2="{ox + w - 20}" y2="{foot_y}" stroke="{theme["divider"]}" stroke-width="1"/>'
     )
     footer = spec["footer"]
     if footer["kind"] == "strip":
-        items = footer["items"]  # list of (key, short_label, value)
+        items = footer["items"]
         n = len(items)
         inner_w = w - 40
         gap = 5 if n > 8 else 7
@@ -265,40 +211,59 @@ def render_card(ox, oy, spec, theme):
 
 def build_svg(cards, total_year, updated_str, theme_name):
     theme = THEMES[theme_name]
-    width, height = 900, 410
+    width, height = 900, 424
     css = (
-        ".kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10.5px;font-weight:600;letter-spacing:1.1px}"
-        ".meta{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:11px}"
-        ".title{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:15.5px;font-weight:700}"
-        ".sub{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:11px}"
-        ".pill{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:10px;font-weight:600}"
-        ".kpi{font-family:Georgia,'Times New Roman',serif;font-weight:700}"
-        ".kpi-unit{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:10.5px}"
-        ".slice-pct{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:10px;font-weight:700}"
-        ".row-label{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:11.5px;font-weight:500}"
-        ".row-val{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11.5px;font-weight:600}"
-        ".row-pct{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10.5px}"
-        ".strip-lbl{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'PingFang SC',sans-serif;font-size:9px}"
-        ".strip-lbl-on{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'PingFang SC',sans-serif;font-size:9px;font-weight:700}"
-        ".foot-left{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:11px}"
-        ".foot-right{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:10.5px}"
+        f".sec-num{{font-family:{MONO};font-size:11.5px;font-weight:700;letter-spacing:0.5px}}"
+        f".sec-title{{font-family:{SANS};font-size:13.5px;font-weight:700}}"
+        f".sec-en{{font-family:{MONO};font-size:10.5px;letter-spacing:0.8px}}"
+        f".sec-right{{font-family:{SANS};font-size:11px}}"
+        f".title{{font-family:{SANS};font-size:15.5px;font-weight:700}}"
+        f".sub{{font-family:{SANS};font-size:11px}}"
+        f".pill{{font-family:{SANS};font-size:10px;font-weight:600}}"
+        f".kpi{{font-family:{SERIF};font-weight:700}}"
+        f".kpi-unit{{font-family:{SANS};font-size:10.5px}}"
+        f".slice-pct{{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:10px;font-weight:700}}"
+        f".row-label{{font-family:{SANS};font-size:11.5px;font-weight:500}}"
+        f".row-val{{font-family:{MONO};font-size:11.5px;font-weight:600}}"
+        f".row-pct{{font-family:{MONO};font-size:10.5px}}"
+        f".strip-lbl{{font-family:{MONO},'PingFang SC',sans-serif;font-size:9px}}"
+        f".strip-lbl-on{{font-family:{MONO},'PingFang SC',sans-serif;font-size:9px;font-weight:700}}"
+        f".foot-left{{font-family:{SANS};font-size:11px}}"
+        f".foot-right{{font-family:{SANS};font-size:10.5px}}"
+        f".footnote{{font-family:{SANS};font-size:10px}}"
+    )
+
+    header = section_header_elements(
+        "04",
+        "活跃度概览",
+        "ACTIVITY",
+        f"近一年共 {total_year} 次贡献 · 更新于 {escape(updated_str)}",
+        "indigo",
+        theme,
+        width=width,
     )
 
     svg = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="GitHub 活跃度概览">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="04 活跃度概览">',
         f"<style>{css}</style>",
-        f"<title>GitHub 活跃度概览 · 近一年 {total_year} 次贡献 · 更新于 {escape(updated_str)}</title>",
-        # Minimal editorial header strip
-        f'<circle cx="8" cy="17.5" r="3.5" fill="{theme["accent"]}"/>',
-        f'<text x="19" y="21" class="kicker" fill="{theme["ink"]}">ACTIVITY OVERVIEW</text>',
-        f'<text x="150" y="21" class="meta" fill="{theme["muted"]}">· 每月 / 每周贡献与主要公开项目</text>',
-        f'<text x="{width - 2}" y="21" text-anchor="end" class="meta" fill="{theme["muted"]}">近一年共 {total_year} 次贡献 · 更新于 {escape(updated_str)}</text>',
+        f"<title>04 活跃度概览 · 近一年 {total_year} 次贡献 · 更新于 {escape(updated_str)}</title>",
+        *header,
     ]
 
     xs = (1, 305, 609)
     for ox, card in zip(xs, cards):
-        svg.append(render_card(ox, 38, card, theme))
+        svg.append(render_card(ox, 34, card, theme))
 
+    svg.append(
+        f'<text x="4" y="419" class="footnote" fill="{theme["subtle"]}">'
+        "每月统计近 12 个自然月，每周统计近 7 天；项目图按近一年公开仓库提交次数占比计算（不代表投入时长）"
+        "</text>"
+    )
+    svg.append(
+        f'<text x="{width - 4}" y="419" text-anchor="end" class="footnote" fill="{theme["subtle"]}">'
+        "数据由 GitHub 提供 · 每日自动更新"
+        "</text>"
+    )
     svg.append("</svg>")
     return "\n".join(svg) + "\n"
 

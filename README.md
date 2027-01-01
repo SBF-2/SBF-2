@@ -1,57 +1,67 @@
-`SF　/　SBF-2`　 · 　`NOTES & RESEARCH`
+<!-- 由 .github/profile.py 生成主页静态卡片，.github/calendar.py 每日自动更新活跃度图表 -->
 
-# SF 的研究手记
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img src="assets/hero-light.svg" width="100%" alt="SF 的研究手记 · 上海交通大学">
+  </picture>
+</p>
 
-我喜欢从一个问题开始，把读论文、做实验和看财报时记下的东西整理成文章。最近关注强化学习、语言模型与金融市场。
+<p>
+  <a href="https://sbf-2.github.io/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/blog-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/blog-light.svg">
+      <img src="assets/blog-light.svg" width="100%" alt="01 个人博客 · SF’s Blog">
+    </picture>
+  </a>
+</p>
 
-**求学经历**　上海交通大学 · Shanghai Jiao Tong University
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/publications-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/publications-light.svg">
+    <img src="assets/publications-light.svg" width="100%" alt="02 论文 · Publications">
+  </picture>
+</p>
 
-<!-- 在这里按时间倒序补充年份、学位、院系与研究方向。 -->
+<!-- 后续添加论文时，可直接替换为 Markdown 列表或更新 .github/profile.py 重新生成卡片 -->
 
----
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/sec-projects-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/sec-projects-light.svg">
+    <img src="assets/sec-projects-light.svg" width="100%" alt="03 项目 · Projects">
+  </picture><br>
+  <a href="https://github.com/SBF-2/PRMv2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-prmv2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-prmv2-light.svg"><img src="assets/project-prmv2-light.svg" width="50%" alt="PRMv2"></picture></a><a href="https://github.com/SBF-2/Self_Exp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-self-exp-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-self-exp-light.svg"><img src="assets/project-self-exp-light.svg" width="50%" alt="Self_Exp"></picture></a><br>
+  <a href="https://github.com/SBF-2/code-generation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-code-gen-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-code-gen-light.svg"><img src="assets/project-code-gen-light.svg" width="50%" alt="code-generation"></picture></a><a href="https://github.com/SBF-2/SBF-2.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-blog-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-blog-light.svg"><img src="assets/project-blog-light.svg" width="50%" alt="个人博客"></picture></a>
+</p>
 
-## `01`　✍️ 个人博客　·　*Blog*
+<p>
+  <a href="https://github.com/SBF-2?tab=overview">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
+      <img src="assets/activity-light.svg" width="100%" alt="04 活跃度概览：每月活跃度、每周活跃度与主要活跃项目">
+    </picture>
+  </a>
+</p>
 
-### [SF’s Blog ↗](https://sbf-2.github.io/)
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/sec-bookmarks-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/sec-bookmarks-light.svg">
+    <img src="assets/sec-bookmarks-light.svg" width="100%" alt="05 关注的仓库 · Bookmarks">
+  </picture><br>
+  <a href="https://github.com/Farama-Foundation/Minari"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookmark-minari-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/bookmark-minari-light.svg"><img src="assets/bookmark-minari-light.svg" width="50%" alt="Minari"></picture></a><a href="https://github.com/Farama-Foundation/D4RL"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookmark-d4rl-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/bookmark-d4rl-light.svg"><img src="assets/bookmark-d4rl-light.svg" width="50%" alt="D4RL"></picture></a><br>
+  <a href="https://github.com/SakanaAI/AI-Scientist-v2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookmark-ai-scientist-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/bookmark-ai-scientist-light.svg"><img src="assets/bookmark-ai-scientist-light.svg" width="50%" alt="AI Scientist v2"></picture></a><a href="https://github.com/LLMQuant/quant-wiki"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookmark-quant-wiki-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/bookmark-quant-wiki-light.svg"><img src="assets/bookmark-quant-wiki-light.svg" width="50%" alt="Quant Wiki"></picture></a>
+</p>
 
-记录学习、思考与探索，分享政治经济、金融市场、AI 与多智能体算法及技术研究中的理解与收获。从具体问题出发，梳理概念与底层机理，在宏观与微观之间切换，将抽象理论逐步落实到实践。
-
-### `02`　论文　·　*Publications*
-
-*论文目录整理中。*
-
-<!-- 用以下格式替换上面的占位文字
-年份 · [论文标题](论文链接)<br>
-作者 · 期刊或会议 · [代码](仓库链接)
--->
-
-### `03`　项目　·　*Projects*
-
-| 项目 | 简介 |
-| --- | --- |
-| [PRMv2](https://github.com/SBF-2/PRMv2) | PRM 第二版研究代码，使用 Python。 |
-| [Self_Exp](https://github.com/SBF-2/Self_Exp) | 个人探索项目，使用 Python。 |
-| [code-generation](https://github.com/SBF-2/code-generation) | 使用 GPT API 生成代码的学习实践，附可执行程序。 |
-| [个人博客](https://github.com/SBF-2/SBF-2.github.io) | 基于 Jekyll 的博客，记录研究、金融学习与生活。 |
-
-### `04`　活跃度概览　·　*Activity*
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
-  <img src="assets/activity-light.svg" width="100%" alt="GitHub 活跃度概览：每月活跃度、每周活跃度与主要活跃项目">
-</picture>
-
-每月图展示近 12 个自然月（含当月），每周图展示最近 7 天，底部进度条标示各时段活跃分布；项目图统计近一年公开仓库的提交贡献（含参与的他人仓库），不代表投入时长。数据由 GitHub 提供，每日自动更新。
-
-### `05`　关注的仓库　·　*Bookmarks*
-
-从我的 [Stars](https://github.com/SBF-2?tab=stars) 中选取。
-
-[Minari](https://github.com/Farama-Foundation/Minari) · [D4RL](https://github.com/Farama-Foundation/D4RL)　离线强化学习数据集与基准<br>
-[AI Scientist v2](https://github.com/SakanaAI/AI-Scientist-v2)　自动化科研<br>
-[Quant Wiki](https://github.com/LLMQuant/quant-wiki)　量化研究资料
-
----
-
-[全部仓库](https://github.com/SBF-2?tab=repositories)　·　[关于我](https://sbf-2.github.io/about/)
+<p align="center">
+  <a href="https://github.com/SBF-2?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-repos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/footer-repos-light.svg"><img src="assets/footer-repos-light.svg" height="38" alt="全部仓库"></picture></a>
+  &nbsp;
+  <a href="https://github.com/SBF-2?tab=stars"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-stars-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/footer-stars-light.svg"><img src="assets/footer-stars-light.svg" height="38" alt="星标收藏"></picture></a>
+  &nbsp;
+  <a href="https://sbf-2.github.io/about/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/footer-about-light.svg"><img src="assets/footer-about-light.svg" height="38" alt="关于我"></picture></a>
+</p>
